@@ -23,17 +23,17 @@ const projects: ProjectData[] = [
         id: 1,
         title: "Agro Connect",
         description:
-            "Developed a web application to connect farmers with customers, helping improve access to agricultural products and simplify product discovery.",
+            "Developed a full-stack web application connecting farmers and consumers, featuring product management, responsive interfaces, and REST API integration. Implemented CRUD operations, input validation, and database queries to improve application reliability and data management.",
         technologies: [
             "React.js",
+            "TypeScript",
             "Node.js",
             "MySQL",
-            "JavaScript",
+            "REST APIs",
             "HTML5",
             "CSS3",
-            "REST API",
             "Git",
-            "GitHub"
+            "GitHub",
         ],
         images: [agro1],
     },
@@ -50,9 +50,9 @@ const projects: ProjectData[] = [
             "TypeScript",
             "HTML5",
             "CSS3",
-            "REST API",
+            "REST APIs",
             "Git",
-            "GitHub"
+            "GitHub",
         ],
         images: [ins1, ins2, ins3, ins4],
     },
@@ -86,9 +86,10 @@ function Project(): React.JSX.Element {
     const previousImage = (): void => {
         if (!selectedProject) return;
 
-        setCurrentImage((prev) =>
-            (prev - 1 + selectedProject.images.length) %
-            selectedProject.images.length
+        setCurrentImage(
+            (prev) =>
+                (prev - 1 + selectedProject.images.length) %
+                selectedProject.images.length
         );
     };
 
@@ -111,7 +112,7 @@ function Project(): React.JSX.Element {
         };
     }, [selectedProject, currentImage]);
 
-    // Mobile swipe
+    // Mobile swipe navigation
     const handleTouchStart = (
         e: React.TouchEvent<HTMLDivElement>
     ): void => {
@@ -163,7 +164,6 @@ function Project(): React.JSX.Element {
                                 alt={`${project.title} preview`}
                             />
 
-<<<<<<< HEAD
                             <span className="image-count">
                                 {project.images.length} Images
                             </span>
@@ -224,34 +224,6 @@ function Project(): React.JSX.Element {
                             className="gallery-image-container"
                             onTouchStart={handleTouchStart}
                             onTouchEnd={handleTouchEnd}
-=======
-                    <div className="project-content">
-                        <h2>Agro Connect</h2>
-
-                        <p>
-                            Developed a full-stack web application connecting farmers
-                            and consumers, featuring product management, responsive
-                            interfaces, and secure REST API integration. Implemented
-                            CRUD operations, input validation, and optimized database
-                            queries to improve application reliability and data integrity.
-                        </p>
-
-                        <div className="project-technologies">
-                            <span>React.js</span>
-                            <span>TypeScript</span>
-                            <span>Node.js</span>
-                            <span>Express.js</span>
-                            <span>MySQL</span>
-                            <span>REST APIs</span>
-                            <span>GitHub Actions CI/CD</span>
-                        </div>
-
-                        <a
-                            href="3"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="project-button"
->>>>>>> 59219e66383f66553d62455fea5f7017edfc2d51
                         >
                             <img
                                 src={selectedProject.images[currentImage]}
