@@ -93,14 +93,14 @@ function Project(): React.JSX.Element {
         );
     };
 
-
     // Keyboard navigation
     useEffect(() => {
         if (!selectedProject) return;
 
         const handleKeyDown = (e: KeyboardEvent): void => {
             if (e.key === "Escape") {
-                closeGallery();
+                setSelectedProject(null);
+                setCurrentImage(0);
             }
 
             if (e.key === "ArrowRight") {
