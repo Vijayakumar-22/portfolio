@@ -163,6 +163,7 @@ function Project(): React.JSX.Element {
                                 alt={`${project.title} preview`}
                             />
 
+<<<<<<< HEAD
                             <span className="image-count">
                                 {project.images.length} Images
                             </span>
@@ -223,6 +224,34 @@ function Project(): React.JSX.Element {
                             className="gallery-image-container"
                             onTouchStart={handleTouchStart}
                             onTouchEnd={handleTouchEnd}
+=======
+                    <div className="project-content">
+                        <h2>Agro Connect</h2>
+
+                        <p>
+                            Developed a full-stack web application connecting farmers
+                            and consumers, featuring product management, responsive
+                            interfaces, and secure REST API integration. Implemented
+                            CRUD operations, input validation, and optimized database
+                            queries to improve application reliability and data integrity.
+                        </p>
+
+                        <div className="project-technologies">
+                            <span>React.js</span>
+                            <span>TypeScript</span>
+                            <span>Node.js</span>
+                            <span>Express.js</span>
+                            <span>MySQL</span>
+                            <span>REST APIs</span>
+                            <span>GitHub Actions CI/CD</span>
+                        </div>
+
+                        <a
+                            href="3"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-button"
+>>>>>>> 59219e66383f66553d62455fea5f7017edfc2d51
                         >
                             <img
                                 src={selectedProject.images[currentImage]}
