@@ -93,14 +93,28 @@ function Project(): React.JSX.Element {
         );
     };
 
+
     // Keyboard navigation
     useEffect(() => {
         if (!selectedProject) return;
 
         const handleKeyDown = (e: KeyboardEvent): void => {
-            if (e.key === "Escape") closeGallery();
-            if (e.key === "ArrowRight") nextImage();
-            if (e.key === "ArrowLeft") previousImage();
+            if (e.key === "Escape") {
+                closeGallery();
+            }
+
+            if (e.key === "ArrowRight") {
+                setCurrentImage((prev) =>
+                    (prev + 1) % selectedProject.images.length
+                );
+            }
+
+            if (e.key === "ArrowLeft") {
+                setCurrentImage((prev) =>
+                    (prev - 1 + selectedProject.images.length) %
+                    selectedProject.images.length
+                );
+            }
         };
 
         document.addEventListener("keydown", handleKeyDown);
@@ -110,7 +124,8 @@ function Project(): React.JSX.Element {
             document.removeEventListener("keydown", handleKeyDown);
             document.body.style.overflow = "";
         };
-    }, [selectedProject, currentImage]);
+    }, [selectedProject]);
+
 
     // Mobile swipe navigation
     const handleTouchStart = (
