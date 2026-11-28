@@ -1,10 +1,39 @@
+/* ==============================
+   PROJECTS - THEME VARIABLES
+================================ */
+
 .projects-container {
+    --project-card-bg: #f5f3f3;
+    --project-border: rgba(0, 0, 0, 0.08);
+    --project-text: #292929;
+    --project-description: #666666;
+    --project-tech-bg: rgba(0, 0, 0, 0.05);
+    --project-tech-text: #505050;
+    --project-shadow: rgba(0, 0, 0, 0.08);
+    --project-button-hover: #8f123b;
+
     display: flex;
     flex-direction: column;
     padding: 5% 10%;
     text-align: left;
     box-sizing: border-box;
 }
+
+/* Dark Theme */
+[data-theme="dark"] .projects-container {
+    --project-card-bg: #252525;
+    --project-border: rgba(255, 255, 255, 0.08);
+    --project-text: #eeeeee;
+    --project-description: #b5b5b5;
+    --project-tech-bg: rgba(255, 255, 255, 0.07);
+    --project-tech-text: #cccccc;
+    --project-shadow: rgba(0, 0, 0, 0.3);
+    --project-button-hover: #a92350;
+}
+
+/* ==============================
+   PROJECT GRID
+================================ */
 
 .projects-container .projects-grid {
     display: grid;
@@ -18,15 +47,22 @@
     flex-direction: column;
     text-align: left;
     overflow: hidden;
-    border: 1px solid rgba(128, 128, 128, 0.25);
+    background: var(--project-card-bg);
+    color: var(--project-text);
+    border: 1px solid var(--project-border);
     border-radius: 14px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+        background 0.25s ease, border-color 0.25s ease;
 }
 
 .projects-container .projects-grid .project:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 28px var(--project-shadow);
 }
+
+/* ==============================
+   PROJECT IMAGE
+================================ */
 
 .project-image {
     width: 100%;
@@ -44,6 +80,10 @@
     border-radius: 8px;
 }
 
+/* ==============================
+   PROJECT CONTENT
+================================ */
+
 .project-content {
     display: flex;
     flex-direction: column;
@@ -54,6 +94,7 @@
 
 .project-content h2 {
     margin: 0 0 12px;
+    color: var(--project-text);
     font-size: 22px;
     transition: color 0.2s ease;
 }
@@ -64,9 +105,14 @@
 
 .project-content p {
     margin: 0 0 16px;
+    color: var(--project-description);
     font-size: 14px;
     line-height: 1.7;
 }
+
+/* ==============================
+   TECHNOLOGIES
+================================ */
 
 .project-technologies {
     display: flex;
@@ -78,9 +124,14 @@
 .project-technologies span {
     padding: 6px 10px;
     border-radius: 6px;
-    background: rgba(128, 128, 128, 0.12);
+    background: var(--project-tech-bg);
+    color: var(--project-tech-text);
     font-size: 12px;
 }
+
+/* ==============================
+   PROJECT BUTTON
+================================ */
 
 .project-button {
     display: inline-block;
@@ -88,6 +139,7 @@
     padding: 10px 16px;
     border: 1px solid currentColor;
     border-radius: 7px;
+    color: var(--project-text);
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
@@ -95,10 +147,14 @@
 }
 
 .project-button:hover {
-    background: #8f123b;
-    border-color: #8f123b;
+    background: var(--project-button-hover);
+    border-color: var(--project-button-hover);
     color: #fff;
 }
+
+/* ==============================
+   IMAGE ZOOM
+================================ */
 
 .zoom {
     border-radius: 5px;
@@ -109,15 +165,23 @@
     transform: scale(1.03);
 }
 
+/* ==============================
+   NO PROJECTS
+================================ */
+
 .no-projects {
     grid-column: 1 / -1;
     text-align: center;
     font-size: 24px;
     font-weight: 500;
-    color: #888;
+    color: var(--project-description);
     padding: 50px 0;
     margin: 0;
 }
+
+/* ==============================
+   RESPONSIVE
+================================ */
 
 @media (max-width: 900px) {
     .projects-container {
@@ -156,3 +220,192 @@
         font-size: 20px;
     }
 }
+
+
+
+/* Project image count */
+.project-image {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.image-count {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-size: 12px;
+}
+
+/* Gallery overlay */
+.project-gallery-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(6px);
+}
+
+/* Gallery modal */
+.project-gallery-modal {
+    width: 100%;
+    max-width: 950px;
+    max-height: 90vh;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #1f1f1f;
+    color: #fff;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Header */
+.gallery-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    h2 {
+        margin: 0;
+        color: #fff;
+        font-size: 20px;
+    }
+
+    p {
+        margin: 5px 0 0;
+        color: #aaa;
+        font-size: 13px;
+    }
+}
+
+.gallery-close {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+
+    &:hover {
+        background: #e74c3c;
+    }
+}
+
+/* Image */
+.gallery-image-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    height: min(65vh, 650px);
+    padding: 15px;
+    background: #111;
+    touch-action: pan-y;
+
+    img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        user-select: none;
+    }
+}
+
+/* Navigation buttons */
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+
+    &:hover {
+        background: #e74c3c;
+    }
+}
+
+.gallery-prev {
+    left: 15px;
+}
+
+.gallery-next {
+    right: 15px;
+}
+
+/* Footer */
+.gallery-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px;
+    color: #ccc;
+    font-size: 13px;
+}
+
+.gallery-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    button {
+        width: 9px;
+        height: 9px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: #777;
+        cursor: pointer;
+
+        &.active {
+            width: 22px;
+            border-radius: 10px;
+            background: #fff;
+        }
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .project-gallery-overlay {
+        padding: 10px;
+    }
+
+    .project-gallery-modal {
+        max-height: 85vh;
+    }
+
+    .gallery-image-container {
+        height: 55vh;
+        min-height: 200px;
+    }
+
+    .gallery-header h2 {
+        font-size: 17px;
+    }
+
+    .gallery-nav {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+}
+
